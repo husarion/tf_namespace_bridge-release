@@ -1,0 +1,30 @@
+---
+launch:
+
+  - arg:
+      name: namespaces
+      default: "['robot1', 'robot2']"
+      description: YAML list of robot namespaces. Example "['robot1', 'robot2']".
+
+  - arg:
+      name: frame_filters
+      default: "['']"
+      description: >
+        YAML list of glob patterns matched against child_frame_id. Default
+        "['']" disables filtering (pass-through) - empty entries are silently
+        skipped by the bridge. A bare "[]" cannot be used as the launch
+        default: rclcpp's YAML parameter loader cannot type-tag empty arrays
+        and would reject the override. Example: "['odom', 'wheel*']".
+
+  - node:
+      pkg: tf_namespace_bridge
+      exec: multi_tf_namespace_bridge
+      name: multi_tf_namespace_bridge
+      output: screen
+      param:
+        - name: namespaces
+          type: yaml
+          value: $(var namespaces)
+        - name: frame_filters
+          type: yaml
+          value: $(var frame_filters)

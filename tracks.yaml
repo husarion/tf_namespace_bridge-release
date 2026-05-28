@@ -1,3 +1,4 @@
+release_repo_url: git@github.com:husarion/tf_namespace_bridge-release.git
 tracks:
   jazzy:
     actions:
